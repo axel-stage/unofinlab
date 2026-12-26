@@ -1,0 +1,45 @@
+name: unofinlab
+
+networks:
+  lab-network:
+    name: lab-network
+    driver: bridge
+    internal: true
+
+volumes:
+  postgres-volume:
+    name: postgres-volume
+    driver: local
+
+secrets:
+  db_admin_secret:
+    file: ${PWD:-.}/database/secret/db_admin
+  postgres_secret:
+    file: ${PWD:-.}/database/secret/postgres
+
+services:
+  data_warehouse:
+    platform: linux/amd64
+    image: ${POSTGRES_IMAGE}
+    container_name: postgres
+    restart: unless-stopped
+    ports:
+      - 5432:5432
+    env_file:
+      - path: .env
+    secrets:
+      - postgres_secret
+      - db_admin_secret
+    volumes:
+      - postgres-volume:/var/lib/postgresql/data
+      - ./database/init/schemas:/tmp/schemas
+      - ./database/init/custom-postgresql.conf:/etc/postgresql/postgresql.conf
+      - ./database/init/scripts:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "${POSTGRES_USER:-postgres}", "-d", "${POSTGRES_DB:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - lab-network
