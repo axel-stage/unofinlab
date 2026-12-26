@@ -4,7 +4,7 @@ networks:
   lab-network:
     name: lab-network
     driver: bridge
-    internal: true
+    internal: false
 
 volumes:
   postgres-volume:
