@@ -11,6 +11,7 @@ secret/
 .venv/
 
 # dbt
-/target/
-/dbt_packages/
-/logs/
+dbt/dbt_packages/
+dbt/target/
+dbt/logs/
+dbt/datawarehouse/seeds
