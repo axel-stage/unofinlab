@@ -2,15 +2,30 @@ name: "data_warehouse"
 version: "0.1.0"
 config-version: 2
 profile: "dbt-postgres"
+
 model-paths: ["data_warehouse/models"]
 analysis-paths: ["data_warehouse/analyses"]
 test-paths: ["data_warehouse/tests"]
 seed-paths: ["data_warehouse/seeds"]
 macro-paths: ["data_warehouse/macros"]
 snapshot-paths: ["data_warehouse/snapshots"]
+
 clean-targets:
   - "target"
   - "dbt_packages"
   - "logs"
+
 models:
-  +materialized: table
+  data_warehouse:
+
+    bronze: # Applies to all files under models/bronze/
+      schema: bronze
+      materialized: table
+
+    silver:
+      schema: silver
+      materialized: table
+
+snapshots:
+  data_warehouse:
+    target_schema: snapshot
