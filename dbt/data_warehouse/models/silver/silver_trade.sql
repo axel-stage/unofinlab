@@ -1,27 +1,14 @@
+-- WITH
+-- src_data as ( … ),
+-- default_record as ( … ),
+-- with_default_record as(
+--   SELECT * FROM src_data
+--   UNION ALL
+--   SELECT * FROM default_record
+-- ),
+-- hashed as ( … )
+-- SELECT * FROM hashed
+
 select
-    order_key::char(12) as order_key,
-    order_type::varchar as order_type,
-    depot_owner::varchar as depot_owner,
-    iban::char(22) as iban,
-    isin::char(12) as isin,
-    wkn::char(6) as wkn,
-    asset_name::varchar as asset_name,
-    exchange::varchar as exchange,
-    executed_at::timestamp as executed_at,
-    quantity::decimal as quantity,
-    share_price::decimal as share_price,
-    currency::char(3) as currency,
-    market_value::decimal as market_value,
-    capital_gains_tax::decimal as capital_gains_tax,
-    solidarity_surcharge_tax::decimal as solidarity_surcharge_tax,
-    commission::decimal as commission,
-    trading_platform_fee::decimal as trading_platform_fee,
-    brokerage_fee::decimal as brokerage_fee,
-    capital_gain::decimal as capital_gain,
-    capital_gain_currency::char(3) as capital_gain_currency,
-    loss::decimal as loss,
-    loss_currency::char(3) as loss_currency,
-    _source_system::varchar as _source_system,
-    _source_file::varchar as _source_file,
-    CURRENT_TIMESTAMP AS _loaded_at
+    *
 from {{ ref('bronze_trade') }}
