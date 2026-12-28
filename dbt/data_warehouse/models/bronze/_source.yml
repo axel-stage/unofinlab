@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: source_data
+    loader: postgres
+    database: finance
+    schema: raw
+    freshness:
+      warn_after: {count: 24, period: hour}
+      error_after: {count: 48, period: hour}
+    loaded_at_field: _loaded_at
+
+    tables:
+      - name: trade_json
+      - name: dividend_json
+        freshness: null # do not check for freshness

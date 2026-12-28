@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: bronze_trade
+    description: Trade data from ING-DiBa
+    columns:
+      - name: order_key
+        description: Unique trade identifier
+        data_tests:
+          - not_null
+          - unique
+      - name: iban
+        description: <
+          IBAN stands for International Bank Account Number,
+          a standardized code that identifies a bank account for international payments.
+      - name: isin
+        description: <
+          An International Securities Identification Number is a code that uniquely
+          identifies a security globally for the purposes of facilitating clearing,
+          reporting and settlement of trades.
+        tests:
+          - not_null
