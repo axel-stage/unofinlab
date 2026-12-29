@@ -15,3 +15,6 @@ dbt/dbt_packages/
 dbt/target/
 dbt/logs/
 dbt/datawarehouse/seeds
+
+# airflow
+airflow_local/logs

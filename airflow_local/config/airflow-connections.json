@@ -1,0 +1,22 @@
+{
+  "conn_demo": {
+    "conn_type": "http",
+    "description": "Demo http connection",
+    "login": "foo",
+    "password": "",
+    "host": "https://foo.com",
+    "port": null,
+    "schema": "",
+    "extra": "{}"
+  },
+  "postgres_conn": {
+    "conn_type": "postgres",
+    "description": "PostgreSQL DB connection",
+    "host": "data_warehouse",
+    "login": "dbadmin",
+    "password": "",
+    "port": 5432,
+    "schema": "finance",
+    "extra": "{}"
+  }
+}
