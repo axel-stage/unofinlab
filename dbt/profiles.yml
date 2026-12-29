@@ -6,7 +6,7 @@ dbt-postgres:
       host: 127.0.0.1
       port: 5432
       dbname: finance
-      user: db_admin
+      user: dbadmin
       pass: adm!N007
       schema: bronze
       threads: 4
