@@ -1,9 +1,11 @@
+psycopg[binary]>=3.3.11
+pymupdf>=2.3
+python-dotenv>=1.2.4
 cryptography<51
-apache-airflow==3.1.0
 
+apache-airflow==3.1.0
 apache-airflow-providers-common-io
 apache-airflow-providers-common-sql
-
 apache-airflow-providers-ftp
 apache-airflow-providers-sftp
 apache-airflow-providers-http
@@ -12,14 +14,13 @@ apache-airflow-providers-imap
 apache-airflow-providers-ssh
 
 apache-airflow-providers-odbc
-apache-airflow-providers-redis
 apache-airflow-providers-postgres
-apache-airflow-providers-elasticsearch
 
-apache-airflow-providers-celery
-apache-airflow-providers-cncf-kubernetes
-
-apache-airflow-providers-docker
-apache-airflow-providers-amazon
-apache-airflow-providers-apache-spark
-apache-airflow-providers-hashicorp
+# apache-airflow-providers-redis
+# apache-airflow-providers-elasticsearch
+# apache-airflow-providers-celery
+# apache-airflow-providers-cncf-kubernetes
+# apache-airflow-providers-docker
+# apache-airflow-providers-amazon
+# apache-airflow-providers-apache-spark
+# apache-airflow-providers-hashicorp

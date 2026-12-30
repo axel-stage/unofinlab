@@ -45,7 +45,7 @@ x-airflow-common: &airflow-common
     AIRFLOW_CONN_POSTGRES_DB: ${AIRFLOW_CONN_POSTGRES_DB}
     AIRFLOW_CONFIG: '/opt/airflow/config/airflow.cfg'
   volumes:
-    - ${PWD:-.}/etl/dags:/opt/airflow/dags
+    - ${PWD:-.}/workspace/dags:/opt/airflow/dags
     - ${PWD:-.}/data:/opt/airflow/data
     - ${PWD:-.}/airflow_local/logs:/opt/airflow/logs
     - ${PWD:-.}/airflow_local/plugins:/opt/airflow/plugins
