@@ -25,7 +25,7 @@ default_config = {
 @dag(
     description="ETL pipeline for trade data",
     schedule="@daily",
-    start_date=datetime(2026,1,1),
+    start_date=datetime(2027,1,1),
     catchup=False,
     tags=["etl", "finance"],
     max_active_runs=1,
@@ -35,7 +35,7 @@ default_config = {
 def trade_pipeline():
 
     DOCUMENT_PATH = "/opt/airflow/data/trade/document/"
-    EXPORT_PATH = "/opt/airflow/data/trade/json/"
+    JSON_PATH = "/opt/airflow/data/trade/json/"
     RELATION: str = "raw.trade_json"
 
     @task
@@ -52,7 +52,7 @@ def trade_pipeline():
             file_path = DOCUMENT_PATH + file_name
             pdf_content = pdf_to_text(file_path)
             trade = parse_trade(pdf_content, labels)
-            export_json(trade, EXPORT_PATH)
+            export_json(trade, JSON_PATH)
 
     @task
     def clear_table():
@@ -64,10 +64,19 @@ def trade_pipeline():
         """Loads json files into postgres database"""
         pgc = BaseHook.get_connection("dw_conn")
         pg_conn_str: str = f"postgresql://{pgc.login}:{pgc.password}@{pgc.host}:{pgc.port}/{pgc.schema}"
-        for file_name in os.listdir(EXPORT_PATH):
-            file_path= EXPORT_PATH + file_name
+        for file_name in os.listdir(JSON_PATH):
+            file_path= JSON_PATH + file_name
             insert_json(pg_conn_str, file_path, RELATION)
 
-    chain(parse_export_task(), clear_table(), load_task())
+    @task
+    def clean_json_folder():
+        """Deletes all created json files"""
+        for file_name in os.listdir(JSON_PATH):
+            if file_name.endswith(".json"):
+                os.remove(JSON_PATH + file_name)
+            else:
+                print("Not a json file:", file_name)
+
+    chain(parse_export_task(), clear_table(), load_task(), clean_json_folder())
 
 trade_pipeline()
