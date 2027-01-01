@@ -9,6 +9,9 @@ secret/
 
 # python
 .venv/
+__pycache__/
+*.py[codz]
+*$py.class
 
 # dbt
 dbt/dbt_packages/
